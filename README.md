@@ -1,2 +1,2 @@
 # WFC-Godot
-Godot tile/mesh map generator
+Godot tile/grid map generator
