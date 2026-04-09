@@ -9,12 +9,6 @@ public class Generator3D : Generator
     {
     }
 
-    static void Test(int a)
-    {
-        Console.WriteLine("line");
-    }
-
-
     protected override void SetDimentions(int[] exampleDimentions, int[] resultDimentions)
     {
         
@@ -26,7 +20,7 @@ public class Generator3D : Generator
         Dimentions = resultDimentions;
     }
 
-    public override int[] GetPosition(int index)
+    public override int[] GetPosition(int index, int[] Dimentions = null)
     {
         if (this.Dimentions != null && this.Dimentions.Length == 3 && planesize != null)
         {
@@ -41,7 +35,7 @@ public class Generator3D : Generator
         throw new Exception("dimentions not set");
     }
 
-    public override int?[] GetNeighbours(int index)
+    public override int?[] GetNeighbours(int index, int[] Dimentions = null)
     {
         return [];
     }

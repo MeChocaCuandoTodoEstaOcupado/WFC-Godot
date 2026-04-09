@@ -67,7 +67,8 @@ public abstract class Generator
         {
             return [];
         }
-        return [];
+        var res = Coheficients.Select(x => Array.FindIndex(x, y => y == true)).Select((x,i)=>Wave[i][x]);
+        return [..res];
     }
 
     protected void Propagate(int index)
@@ -167,8 +168,8 @@ public abstract class Generator
 
     protected abstract void SetDimentions(int[] exampleDimentions, int[] resultDimentions);
 
-    public abstract int[] GetPosition(int index);
+    public abstract int[] GetPosition(int index, int[] dimentions = null);
 
-    public abstract int?[] GetNeighbours(int index);
+    public abstract int?[] GetNeighbours(int index, int[] dimentions = null);
 
 }

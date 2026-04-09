@@ -67,7 +67,7 @@ public class Generator2DTest
     public void TestresultGenerate()
     {
         var gen = new Generator2D([1,2,3,4,5,6,7,8,9],[3,3],[3,3]);
-        Assert.Throws<IndexOutOfRangeException>(() => gen.Generate());
+        Assert.Equal([1,2,3,4,5,6,7,8,9], gen.Generate());
     }
 
 }
