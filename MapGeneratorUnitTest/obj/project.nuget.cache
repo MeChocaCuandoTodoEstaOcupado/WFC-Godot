@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "BcHfinGStvjvNiSdMy3hSe2bRyltrwEiWWfTOZCmoWSdLSpW6WyFafr2IjyrV4cF99SBIemXZIV/SLoPozZZRA==",
+  "dgSpecHash": "AwTtFzLGndg58sqquYExSajRUVrgepJYohDw3FrZmM3Q03AHt8m8zONC5wkgPcihuz9JmkRAFTWOR/iRaUQHrQ==",
   "success": true,
   "projectFilePath": "/home/nicolas/Work/WFC-Godot/MapGeneratorUnitTest/MapGeneratorUnitTest.csproj",
   "expectedPackageFiles": [
@@ -96,7 +96,7 @@
     "/home/nicolas/.nuget/packages/xunit.extensibility.core/2.4.2/xunit.extensibility.core.2.4.2.nupkg.sha512",
     "/home/nicolas/.nuget/packages/xunit.extensibility.execution/2.4.2/xunit.extensibility.execution.2.4.2.nupkg.sha512",
     "/home/nicolas/.nuget/packages/xunit.runner.visualstudio/2.4.5/xunit.runner.visualstudio.2.4.5.nupkg.sha512",
-    "/home/nicolas/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.22/microsoft.aspnetcore.app.ref.8.0.22.nupkg.sha512"
+    "/home/nicolas/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.25/microsoft.aspnetcore.app.ref.8.0.25.nupkg.sha512"
   ],
   "logs": []
 }
