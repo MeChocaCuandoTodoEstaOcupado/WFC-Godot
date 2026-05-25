@@ -8,11 +8,6 @@ public class Generator2D : Generator
     {
     }
 
-    static void Test(int a)
-    {
-        Console.WriteLine("line");
-    }
-
 
     protected override void SetDimentions(int[] exampleDimentions, int[] resultDimentions)
     {
