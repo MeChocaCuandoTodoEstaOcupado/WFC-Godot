@@ -13,9 +13,29 @@ public abstract class Generator
     public int[][] Wave {get; protected set;}
     public bool[][] Coheficients {get; protected set;}
     public int[] Dimentions {get; protected set;}
+    public int Seed {get; protected set;}
 
-    public Generator(int[] example, int[] exampleDimentions, int[] resultDimentions)
+    public Random Randomer {get; protected set;}
+
+    public Generator(int[] example, int[] exampleDimentions, int[] resultDimentions, Random randomer=null, int seed=0)
     {
+        if (randomer==null)
+        {
+            if (seed == 0)
+            {
+                Seed = System.Environment.TickCount;
+                
+            }
+            else
+            {
+                Seed = seed;
+            }
+            Randomer = new Random(Seed);
+        }
+        else
+        {
+            Randomer = randomer;
+        }
         SetInitialsValues(example, exampleDimentions, resultDimentions);
     }
 
@@ -26,11 +46,7 @@ public abstract class Generator
         var waveP =  new HashSet<int>[Dimentions.Aggregate((x, y) => x * y)];
         for (int i = 0; i < waveP.Length; i++)
         {
-            waveP[i] = new HashSet<int>();
-            foreach (var itemE in example)
-            {
-                waveP[i].Add(itemE);
-            }
+            waveP[i] = [.. example];
         }
         Wave = new int[waveP.Length][];
         Coheficients = new bool[waveP.Length][];
@@ -124,7 +140,7 @@ public abstract class Generator
         {
             if(value == null)
             {
-                if (Coheficients[index][i]) value = i;
+                if (Coheficients[index][i]) value = Randomer.Next(0, Coheficients[index].Length);
             } else
             {
                 Coheficients[index][i] = false;

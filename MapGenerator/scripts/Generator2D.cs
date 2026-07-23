@@ -4,7 +4,8 @@ using System.Linq;
 
 public class Generator2D : Generator
 {
-    public Generator2D(int[] example, int[] exampleDimentions, int[] resultDimentions) : base(example, exampleDimentions, resultDimentions)
+    public Generator2D(int[] example, int[] exampleDimentions, int[] resultDimentions, Random randomer=null, int seed=0) :
+        base(example, exampleDimentions, resultDimentions, randomer, seed)
     {
     }
 
