@@ -136,7 +136,22 @@ public abstract class Generator
     {
         //lacks randomnes to be defined with seeding
         int? value = null;
+        while (value == null)
+        {
+            var randomIndex = Randomer.Next(0, Coheficients[index].Length);
+            if (Coheficients[index][randomIndex])
+            {
+                value = randomIndex;
+            }
+        }
         for (int i = 0; i < Coheficients[index].Length; i++)
+        {
+            if (i != value)
+            {
+                Coheficients[index][i] = false;
+            }
+        }
+        /*for (int i = 0; i < Coheficients[index].Length; i++)
         {
             if(value == null)
             {
@@ -145,7 +160,7 @@ public abstract class Generator
             {
                 Coheficients[index][i] = false;
             }
-        }
+        }*/
         return value;
     }
 
@@ -160,10 +175,15 @@ public abstract class Generator
         for (int i = 0; i < Coheficients.Length; i++)
         {
             var entropy = Coheficients[i].Count(x => x);
-            if(entropy == 1 && (currentMinEntropy != 1 || currentMinEntropy == Coheficients[0].Length + 100))
+            if(entropy == 1 && currentMinEntropy != 1)
             {
                 backupEntropy = currentMinEntropy;
                 backupResult = result;
+            }
+            if(entropy > 1 && currentMinEntropy == 1)
+            {
+                backupEntropy = entropy;
+                backupResult = i;
             }
             result = currentMinEntropy <= entropy ? result : i;
             currentMinEntropy = currentMinEntropy <= entropy ? currentMinEntropy : entropy;
