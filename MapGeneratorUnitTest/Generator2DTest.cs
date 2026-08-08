@@ -172,8 +172,7 @@ public class Generator2DTest
     public void Testrandom()
     {
         var random = new Random(1);
-        random.Next(1, 9);
-        Assert.Equal(1, random.Next(1, 9));
+        Assert.Equal(1, random.Next(0, 9));
         Assert.Equal(4, random.Next(1, 9));
         Assert.Equal(7, random.Next(1, 9));
         Assert.Equal(6, random.Next(1, 9));

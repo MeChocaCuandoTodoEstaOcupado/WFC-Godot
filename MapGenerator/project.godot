@@ -21,7 +21,7 @@ config/icon="res://icon.svg"
 
 [dotnet]
 
-project/assembly_name="New Game Project"
+project/assembly_name="MapGenerator"
 
 [rendering]
 
