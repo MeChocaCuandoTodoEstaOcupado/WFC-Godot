@@ -56,7 +56,7 @@ public partial class TileMapGenerator : Node2D
 		{
 			GD.PrintS(examplegrid[i]);
 		}
-		Generator2D gen = new Generator2D(examplegrid,[usedCells.Size.Y, usedCells.Size.X],[15,15]);
+		Generator2D gen = new Generator2D(examplegrid,[usedCells.Size.Y, usedCells.Size.X],[28,28]);
 		var newGrid = gen.Generate();
 		GD.Print("newGrid");
 		for (int i = 0; i < newGrid.Length; i++)

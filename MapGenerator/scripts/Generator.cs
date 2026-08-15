@@ -92,7 +92,7 @@ public abstract class Generator
         var neighboors = GetNeighbours(index);
         for (int i = 0; i < neighboors.Length; i++)
         {
-            
+
             if (neighboors[i] != null)
             {
                 bool updated = false;
@@ -134,16 +134,14 @@ public abstract class Generator
 
     public int? CollapseValue(int index)
     {
-        //lacks randomnes to be defined with seeding
         int? value = null;
-        while (value == null)
+        var stillValid = Coheficients[index].Select((v,j) => v ? j : -1).Where(j => j != -1).ToArray();
+        if (stillValid.Length == 0)
         {
-            var randomIndex = Randomer.Next(0, Coheficients[index].Length);
-            if (Coheficients[index][randomIndex])
-            {
-                value = randomIndex;
-            }
+            return null;
         }
+        var randomIndex = Randomer.Next(0, stillValid.Length);
+        value = stillValid[randomIndex];
         for (int i = 0; i < Coheficients[index].Length; i++)
         {
             if (i != value)
@@ -151,16 +149,6 @@ public abstract class Generator
                 Coheficients[index][i] = false;
             }
         }
-        /*for (int i = 0; i < Coheficients[index].Length; i++)
-        {
-            if(value == null)
-            {
-                if (Coheficients[index][i]) value = Randomer.Next(0, Coheficients[index].Length);
-            } else
-            {
-                Coheficients[index][i] = false;
-            }
-        }*/
         return value;
     }
 
