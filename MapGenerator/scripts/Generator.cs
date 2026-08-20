@@ -13,9 +13,29 @@ public abstract class Generator
     public int[][] Wave {get; protected set;}
     public bool[][] Coheficients {get; protected set;}
     public int[] Dimentions {get; protected set;}
+    public int Seed {get; protected set;}
 
-    public Generator(int[] example, int[] exampleDimentions, int[] resultDimentions)
+    public Random Randomer {get; protected set;}
+
+    public Generator(int[] example, int[] exampleDimentions, int[] resultDimentions, Random randomer=null, int seed=0)
     {
+        if (randomer==null)
+        {
+            if (seed == 0)
+            {
+                Seed = System.Environment.TickCount;
+                
+            }
+            else
+            {
+                Seed = seed;
+            }
+            Randomer = new Random(Seed);
+        }
+        else
+        {
+            Randomer = randomer;
+        }
         SetInitialsValues(example, exampleDimentions, resultDimentions);
     }
 
@@ -26,11 +46,7 @@ public abstract class Generator
         var waveP =  new HashSet<int>[Dimentions.Aggregate((x, y) => x * y)];
         for (int i = 0; i < waveP.Length; i++)
         {
-            waveP[i] = new HashSet<int>();
-            foreach (var itemE in example)
-            {
-                waveP[i].Add(itemE);
-            }
+            waveP[i] = [.. example];
         }
         Wave = new int[waveP.Length][];
         Coheficients = new bool[waveP.Length][];
@@ -76,7 +92,7 @@ public abstract class Generator
         var neighboors = GetNeighbours(index);
         for (int i = 0; i < neighboors.Length; i++)
         {
-            
+
             if (neighboors[i] != null)
             {
                 bool updated = false;
@@ -118,14 +134,17 @@ public abstract class Generator
 
     public int? CollapseValue(int index)
     {
-        //lacks randomnes to be defined with seeding
         int? value = null;
+        var stillValid = Coheficients[index].Select((v,j) => v ? j : -1).Where(j => j != -1).ToArray();
+        if (stillValid.Length == 0)
+        {
+            return null;
+        }
+        var randomIndex = Randomer.Next(0, stillValid.Length);
+        value = stillValid[randomIndex];
         for (int i = 0; i < Coheficients[index].Length; i++)
         {
-            if(value == null)
-            {
-                if (Coheficients[index][i]) value = i;
-            } else
+            if (i != value)
             {
                 Coheficients[index][i] = false;
             }
@@ -144,10 +163,15 @@ public abstract class Generator
         for (int i = 0; i < Coheficients.Length; i++)
         {
             var entropy = Coheficients[i].Count(x => x);
-            if(entropy == 1 && (currentMinEntropy != 1 || currentMinEntropy == Coheficients[0].Length + 100))
+            if(entropy == 1 && currentMinEntropy != 1)
             {
                 backupEntropy = currentMinEntropy;
                 backupResult = result;
+            }
+            if(entropy > 1 && currentMinEntropy == 1)
+            {
+                backupEntropy = entropy;
+                backupResult = i;
             }
             result = currentMinEntropy <= entropy ? result : i;
             currentMinEntropy = currentMinEntropy <= entropy ? currentMinEntropy : entropy;
