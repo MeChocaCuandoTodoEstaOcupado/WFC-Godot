@@ -7,6 +7,8 @@ public partial class TileMapGenerator : Node2D
 {
 	[Export]
 	public TileMapLayer TileMapExample {get;set;}
+	[Export]
+	public TileMapLayer TileMapResult {get;set;}
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -56,8 +58,29 @@ public partial class TileMapGenerator : Node2D
 		{
 			GD.PrintS(examplegrid[i]);
 		}
+		var resultgrid = new int[28 * 28];
+		var index = 0;
+		for (int i = 0; i < 28; i++)
+		{
+			for (int j = 0; j < 28; j++)
+			{
+				resultgrid[index] = -1;
+				var source = TileMapResult.GetCellSourceId(new Vector2I(i,j));
+				var cords = TileMapResult.GetCellAtlasCoords(new Vector2I(i,j));
+				if (mapValues.Contains((source, cords.X, cords.Y)) && source != -1 && cords != new Vector2I(-1,-1))
+				{
+					resultgrid[index] = mapValuesList.IndexOf((source, cords.X, cords.Y));
+				}
+				index++;
+			}
+		}
+		GD.Print("resultgrid");
+		for (int i = 0; i < resultgrid.Length; i++)
+		{
+			GD.PrintS(resultgrid[i]);
+		}
 		Generator2D gen = new Generator2D(examplegrid,[usedCells.Size.Y, usedCells.Size.X],[28,28]);
-		var newGrid = gen.Generate();
+		var newGrid = gen.Generate(resultStates: resultgrid);
 		GD.Print("newGrid");
 		for (int i = 0; i < newGrid.Length; i++)
 		{
@@ -68,7 +91,7 @@ public partial class TileMapGenerator : Node2D
 			var poss = gen.GetPosition(i);
 			var value = newGrid[i];
 			var cords = mapValuesList[value];
-			TileMapExample.SetCell(new Vector2I(poss[1],poss[0]),cords.source,new Vector2I(cords.x,cords.y));
+			TileMapResult.SetCell(new Vector2I(poss[1],poss[0]),cords.source,new Vector2I(cords.x,cords.y));
 		}
 	}
 

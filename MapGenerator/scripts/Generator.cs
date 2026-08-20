@@ -57,12 +57,17 @@ public abstract class Generator
         }
     }
 
-    public int[] Generate(int[] example = null, int[] exampleDimentions = null, int[] resultDimentions = null)
+    public int[] Generate(int[] example = null, int[] exampleDimentions = null, int[] resultDimentions = null, int[] resultStates=null)
     {
         if (example != null && exampleDimentions != null && resultDimentions != null)
         {
             SetInitialsValues(example, exampleDimentions, resultDimentions);
         }
+        if (resultStates != null && resultStates.Length == Wave.Length)
+        {
+            setStaticResult(resultStates);
+        }
+        
         bool valid = true;
         while(valid)
         {
@@ -85,6 +90,29 @@ public abstract class Generator
         }
         var res = Coheficients.Select(x => Array.FindIndex(x, y => y == true)).Select((x,i)=>Wave[i][x]);
         return [..res];
+    }
+
+    protected void setStaticResult(int[] resultStates)
+    {
+        for (int i = 0; i < resultStates.Length; i++)
+        {
+            if (resultStates[i] == -1)
+            {
+                continue;
+            }
+            var waveindex = Array.FindIndex(Wave[i], x => x == resultStates[i]);
+            if (waveindex == -1)
+            {
+                throw new Exception($"The value {resultStates[i]} is not present in the possible states for index {i}");
+            }
+            for (int j = 0; j < Coheficients[i].Length; j++)
+            {
+                if (j != waveindex)
+                {
+                    Coheficients[i][j] = false;
+                }
+            }
+        }
     }
 
     protected void Propagate(int index)
